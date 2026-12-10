@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { PlanetConjunction, PLANET_META } from "@/lib/planets";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -17,10 +17,10 @@ interface ConjunctionsCardProps {
 export function ConjunctionsCard({
   conjunctions,
   use24h,
-  nightMode = false,
   withinDays,
 }: ConjunctionsCardProps) {
-  const now = Date.now();
+  // Read the clock once per mount, not on every render (render must stay pure).
+  const [now] = useState(() => Date.now());
 
   const filtered = withinDays
     ? conjunctions.filter((c) => c.date.getTime() - now <= withinDays * 86_400_000)

@@ -1,5 +1,5 @@
 import * as Astronomy from "astronomy-engine";
-import { azimuthToCardinal, buildTimeRange } from "./utils";
+import { azimuthToCardinal, buildTimeRange, localDayLengthDays } from "./utils";
 
 export interface Location {
   lat: number;
@@ -102,8 +102,9 @@ export function getMoonTimes(date: Date, loc: Location): MoonTimes {
   const obs = observer(loc);
   const dayStart = new Date(date);
   dayStart.setHours(0, 0, 0, 0);
-  const rise = Astronomy.SearchRiseSet(Astronomy.Body.Moon, obs, +1, dayStart, 1);
-  const set = Astronomy.SearchRiseSet(Astronomy.Body.Moon, obs, -1, dayStart, 1);
+  const dayLen = localDayLengthDays(dayStart);
+  const rise = Astronomy.SearchRiseSet(Astronomy.Body.Moon, obs, +1, dayStart, dayLen);
+  const set = Astronomy.SearchRiseSet(Astronomy.Body.Moon, obs, -1, dayStart, dayLen);
 
   let alwaysUp = false;
   let alwaysDown = false;

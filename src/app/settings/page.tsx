@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
+
+// The device time zone only exists in the browser. Reading it during render made the
+// statically prerendered page (built in UTC) disagree with the client: React error #418.
+const noSubscribe = () => () => {};
+const clientTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+const serverTimeZone = () => "";
 import { useApp } from "@/context/AppContext";
 import { getSupabaseClient, SavedLocation } from "@/lib/supabase";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -79,6 +85,7 @@ export default function SettingsPage() {
   } = useApp();
 
   // Auth form state
+  const timeZone = useSyncExternalStore(noSubscribe, clientTimeZone, serverTimeZone);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState<string | null>(null);
@@ -255,9 +262,10 @@ export default function SettingsPage() {
               value={newLocationQuery}
               onChange={(e) => setNewLocationQuery(e.target.value)}
               placeholder="Add a location…"
+              aria-label="Add a location"
               disabled={addingLocation}
             />
-            <Button type="submit" size="icon" disabled={addingLocation || !newLocationQuery.trim()}>
+            <Button type="submit" size="icon" disabled={addingLocation || !newLocationQuery.trim()} aria-label="Add location">
               <Plus className="w-4 h-4" />
             </Button>
           </form>
@@ -381,7 +389,7 @@ export default function SettingsPage() {
           </div>
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4" />
-            <span>Timezone: {Intl.DateTimeFormat().resolvedOptions().timeZone}</span>
+            <span>Timezone: {timeZone}</span>
           </div>
           <div className="flex items-center gap-2">
             <MapPin className="w-4 h-4" />

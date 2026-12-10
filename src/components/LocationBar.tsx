@@ -53,22 +53,24 @@ export function LocationBar() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="City name or address…"
+            aria-label="City name or address"
             autoFocus
             disabled={geocoding}
           />
           <Button type="submit" size="sm" disabled={geocoding || !query.trim()}>
             {geocoding ? "…" : "Go"}
           </Button>
-          <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(false)}>
+          <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(false)} aria-label="Cancel">
             ✕
           </Button>
         </form>
-        {geocodeError && <p className="text-xs text-red-400 px-1">{geocodeError}</p>}
+        {geocodeError && <p role="alert" className="text-xs text-red-400 px-1">{geocodeError}</p>}
       </div>
     );
   }
 
   return (
+    <div className="space-y-1">
     <div className="flex items-center justify-between gap-3">
       <div className="flex items-center gap-2 min-w-0">
         <MapPin className="w-4 h-4 text-indigo-400 shrink-0" />
@@ -84,6 +86,7 @@ export function LocationBar() {
           size="icon"
           onClick={requestLocation}
           title="Use GPS"
+          aria-label="Use GPS location"
           className="w-8 h-8"
         >
           <Navigation className="w-4 h-4" />
@@ -97,6 +100,9 @@ export function LocationBar() {
           Change
         </Button>
       </div>
+    </div>
+    {/* A refused GPS request was silent once a location existed; say why nothing changed. */}
+    {locationError && <p role="status" className="text-xs text-red-400 px-1">{locationError}</p>}
     </div>
   );
 }

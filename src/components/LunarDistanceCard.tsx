@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { LunarDistance } from "@/lib/moon";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -25,8 +25,10 @@ export function LunarDistanceCard({ data, nightMode = false }: LunarDistanceCard
     ? percentClose > 80 ? "bg-red-500" : "bg-red-900/60"
     : percentClose > 80 ? "bg-amber-400" : "bg-indigo-500/60";
 
+  // Read the clock once per mount, not on every render (render must stay pure).
+  const [now] = useState(() => Date.now());
   const daysToPerigee = nextPerigee
-    ? Math.round((nextPerigee.getTime() - Date.now()) / 86_400_000)
+    ? Math.round((nextPerigee.getTime() - now) / 86_400_000)
     : null;
 
   return (

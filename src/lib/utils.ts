@@ -75,3 +75,16 @@ export function isSameDay(a: Date, b: Date): boolean {
     a.getDate() === b.getDate()
   );
 }
+
+/**
+ * Length of the LOCAL calendar day starting at `dayStart` (a local midnight), in days.
+ * 1 on an ordinary day, 25/24 on a DST fall-back day, 23/24 on a spring-forward day.
+ * Searching a fixed 24 h from local midnight misses events in the last hour of a
+ * fall-back day (e.g. Sarnia moonrise 2026-11-01 23:43 EST).
+ */
+export function localDayLengthDays(dayStart: Date): number {
+  const next = new Date(dayStart);
+  next.setDate(next.getDate() + 1);
+  next.setHours(0, 0, 0, 0);
+  return (next.getTime() - dayStart.getTime()) / 86_400_000;
+}

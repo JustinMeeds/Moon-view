@@ -66,6 +66,8 @@ export function useDeviceOrientation(): DeviceOrientationResult {
 
   useEffect(() => {
     if (typeof window === "undefined" || !("DeviceOrientationEvent" in window)) {
+      // Feature detection can only run on the client after hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPermission("unsupported");
       return;
     }
