@@ -93,14 +93,14 @@ export default function TonightPage() {
     <div className="px-4 pt-6 space-y-5">
       {/* Date navigator */}
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" onClick={() => shiftDay(-1)} className="shrink-0 w-9 h-9">
+        <Button variant="ghost" size="icon" onClick={() => shiftDay(-1)} className="shrink-0 w-9 h-9" aria-label="Previous day">
           <ChevronLeft className="w-5 h-5" />
         </Button>
         <div className="flex-1 text-center">
           <h1 className="text-lg font-bold text-white">{dayLabel}</h1>
           <p className="text-xs text-white/40">{formatDateLabel(baseDate)} · 24-hour view</p>
         </div>
-        <Button variant="ghost" size="icon" onClick={() => shiftDay(1)} className="shrink-0 w-9 h-9">
+        <Button variant="ghost" size="icon" onClick={() => shiftDay(1)} className="shrink-0 w-9 h-9" aria-label="Next day">
           <ChevronRight className="w-5 h-5" />
         </Button>
       </div>

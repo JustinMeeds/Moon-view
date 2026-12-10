@@ -156,6 +156,7 @@ export function MoonChart({ data, moonrise, moonset, peak, use24h, nightMode = f
         <input
           ref={sliderRef}
           type="range"
+          aria-label="Time of day"
           min={0}
           max={data.length - 1}
           value={activeIndex ?? 0}

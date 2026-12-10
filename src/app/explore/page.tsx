@@ -66,12 +66,13 @@ export default function ExplorePage() {
 
       {/* Date picker */}
       <div className="flex items-center gap-3">
-        <Button variant="ghost" size="icon" onClick={() => shiftDate(-1)} className="shrink-0">
+        <Button variant="ghost" size="icon" onClick={() => shiftDate(-1)} className="shrink-0" aria-label="Previous day">
           <ChevronLeft className="w-5 h-5" />
         </Button>
         <div className="flex-1">
           <input
             type="date"
+            aria-label="Date"
             value={dateToInputValue(selectedDate)}
             onChange={(e) => {
               if (e.target.value) {
@@ -82,7 +83,7 @@ export default function ExplorePage() {
             className="w-full bg-white/5 border border-white/15 rounded-xl px-4 h-12 text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 [color-scheme:dark]"
           />
         </div>
-        <Button variant="ghost" size="icon" onClick={() => shiftDate(1)} className="shrink-0">
+        <Button variant="ghost" size="icon" onClick={() => shiftDate(1)} className="shrink-0" aria-label="Next day">
           <ChevronRight className="w-5 h-5" />
         </Button>
       </div>

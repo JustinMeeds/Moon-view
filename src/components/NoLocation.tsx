@@ -58,13 +58,13 @@ export function NoLocation() {
       </Button>
 
       {locationError && (
-        <p className="text-xs text-red-400 max-w-xs">{locationError}</p>
+        <p role="alert" className="text-xs text-red-400 max-w-xs">{locationError}</p>
       )}
 
       <div className="w-full max-w-xs">
         <div className="flex items-center gap-3 my-1">
           <div className="flex-1 h-px bg-white/10" />
-          <span className="text-xs text-white/30">or</span>
+          <span className="text-xs text-white/60">or</span>
           <div className="flex-1 h-px bg-white/10" />
         </div>
         <form onSubmit={handleSearch} className="flex gap-2 mt-3">
@@ -72,13 +72,14 @@ export function NoLocation() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Enter city or address…"
+            aria-label="City or address"
             disabled={geocoding}
           />
-          <Button type="submit" disabled={geocoding || !query.trim()}>
+          <Button type="submit" disabled={geocoding || !query.trim()} aria-label="Search for this location">
             {geocoding ? "…" : <MapPin className="w-4 h-4" />}
           </Button>
         </form>
-        {error && <p className="text-xs text-red-400 mt-2">{error}</p>}
+        {error && <p role="alert" className="text-xs text-red-400 mt-2">{error}</p>}
       </div>
     </div>
   );

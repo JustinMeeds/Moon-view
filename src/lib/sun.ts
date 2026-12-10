@@ -1,5 +1,6 @@
 import * as Astronomy from "astronomy-engine";
 import { Location, getMoonPosition, getMoonTimes, getMoonPhase } from "./moon";
+import { localDayLengthDays } from "./utils";
 
 export interface SunTimes {
   sunrise: Date | null;
@@ -23,12 +24,13 @@ export function getSunTimes(date: Date, loc: Location): SunTimes {
   const obs = new Astronomy.Observer(loc.lat, loc.lng, 0);
   const dayStart = new Date(date);
   dayStart.setHours(0, 0, 0, 0);
+  const dayLen = localDayLengthDays(dayStart);
   const Sun = Astronomy.Body.Sun;
 
   const time = (t: { date: Date } | null): Date | null => (t ? t.date : null);
   // SearchAltitude: sun center crossing the given altitude (deg), rising (+1) or setting (-1)
   const atAlt = (direction: 1 | -1, altitudeDeg: number): Date | null =>
-    time(Astronomy.SearchAltitude(Sun, obs, direction, dayStart, 1, altitudeDeg));
+    time(Astronomy.SearchAltitude(Sun, obs, direction, dayStart, dayLen, altitudeDeg));
 
   let solarNoon: Date | null = null;
   try {
@@ -38,8 +40,8 @@ export function getSunTimes(date: Date, loc: Location): SunTimes {
   }
 
   return {
-    sunrise: time(Astronomy.SearchRiseSet(Sun, obs, +1, dayStart, 1)),
-    sunset:  time(Astronomy.SearchRiseSet(Sun, obs, -1, dayStart, 1)),
+    sunrise: time(Astronomy.SearchRiseSet(Sun, obs, +1, dayStart, dayLen)),
+    sunset:  time(Astronomy.SearchRiseSet(Sun, obs, -1, dayStart, dayLen)),
     goldenHourMorningEnd:   atAlt(+1, 6),  // sun climbs past 6°
     goldenHourEveningStart: atAlt(-1, 6),  // sun drops below 6°
     solarNoon,

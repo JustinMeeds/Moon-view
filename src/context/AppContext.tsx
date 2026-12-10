@@ -54,6 +54,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const storedLoc = localStorage.getItem(LOCATION_KEY);
+      // Restoring from localStorage after mount is deliberate: pages are statically
+      // prerendered, so reading storage during render would mismatch hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (storedLoc) setLocation(JSON.parse(storedLoc));
 
       const storedPrefs = localStorage.getItem(PREFS_KEY);

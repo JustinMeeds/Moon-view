@@ -113,7 +113,7 @@ export default function HomePage() {
 
       {/* Date navigator */}
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" onClick={() => setDayOffset(dayOffset - 1)} className="shrink-0 w-9 h-9">
+        <Button variant="ghost" size="icon" onClick={() => setDayOffset(dayOffset - 1)} className="shrink-0 w-9 h-9" aria-label="Previous day">
           <ChevronLeft className="w-5 h-5" />
         </Button>
         <div className="flex-1 text-center">
@@ -122,7 +122,7 @@ export default function HomePage() {
             {formatDateLabel(displayDate)}{isToday ? ` · ${formatTime(now, use24h)}` : ""}
           </p>
         </div>
-        <Button variant="ghost" size="icon" onClick={() => setDayOffset(dayOffset + 1)} className="shrink-0 w-9 h-9">
+        <Button variant="ghost" size="icon" onClick={() => setDayOffset(dayOffset + 1)} className="shrink-0 w-9 h-9" aria-label="Next day">
           <ChevronRight className="w-5 h-5" />
         </Button>
         <Button
@@ -130,6 +130,7 @@ export default function HomePage() {
           size="icon"
           onClick={handleShare}
           title="Share this date"
+          aria-label="Share this date"
           className="shrink-0 w-9 h-9 relative"
         >
           {shareFeedback

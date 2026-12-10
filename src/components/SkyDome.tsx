@@ -46,7 +46,6 @@ export function SkyDome({
 
   // Night mode colors
   const ringColor    = nightMode ? "rgba(200,0,0,0.18)"  : "rgba(255,255,255,0.1)";
-  const labelColor   = nightMode ? "rgba(200,40,0,0.5)"  : "rgba(255,255,255,0.3)";
   const altLabelC    = nightMode ? "rgba(200,30,0,0.35)" : "rgba(255,255,255,0.2)";
   const pathColor    = nightMode ? "#cc2000"             : "#818cf8";
   const pathFill     = nightMode ? "rgba(180,0,0,0.08)"  : "rgba(129,140,248,0.07)";

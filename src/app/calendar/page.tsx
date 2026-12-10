@@ -113,11 +113,11 @@ export default function CalendarPage() {
     <div className="px-4 pt-6 space-y-5">
       {/* Month navigator */}
       <div className="flex items-center gap-3">
-        <Button variant="ghost" size="icon" onClick={() => shiftMonth(-1)} className="shrink-0 w-9 h-9">
+        <Button variant="ghost" size="icon" onClick={() => shiftMonth(-1)} className="shrink-0 w-9 h-9" aria-label="Previous month">
           <ChevronLeft className="w-5 h-5" />
         </Button>
         <h1 className="flex-1 text-center text-lg font-bold text-white">{monthLabel}</h1>
-        <Button variant="ghost" size="icon" onClick={() => shiftMonth(1)} className="shrink-0 w-9 h-9">
+        <Button variant="ghost" size="icon" onClick={() => shiftMonth(1)} className="shrink-0 w-9 h-9" aria-label="Next month">
           <ChevronRight className="w-5 h-5" />
         </Button>
       </div>
