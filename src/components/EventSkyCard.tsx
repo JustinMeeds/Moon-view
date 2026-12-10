@@ -152,7 +152,7 @@ export function EventSkyCard({
           })}
         </div>
 
-        <p className="text-[10px] text-white/40 mt-1 mb-2 text-center">
+        <p className="text-[10px] text-white/60 mt-1 mb-2 text-center">
           {isNow ? "The sky right now" : `${formatDateLabel(selected.time)} · ${formatTime(selected.time, use24h)}`}
           {" · moon "}
           {view.moonPos.altitudeDeg > 0
@@ -187,7 +187,7 @@ export function EventSkyCard({
             </button>
           </p>
         )}
-        <p className="text-[10px] text-white/30 text-center mt-1">
+        <p className="text-[10px] text-white/55 text-center mt-1">
           Tap an event to see where it happens — planets sized by real brightness
         </p>
       </CardContent>

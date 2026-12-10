@@ -41,7 +41,7 @@ export default function EventsPage() {
     <div className="px-4 pt-6 space-y-5">
       <div>
         <h1 className="text-xl font-bold text-white">Sky Events</h1>
-        <p className="text-xs text-white/40 mt-0.5">Conjunctions, overlaps &amp; planning tools</p>
+        <p className="text-xs text-white/60 mt-0.5">Conjunctions, overlaps &amp; planning tools</p>
       </div>
 
       {/* Event Sky — tap an event, see where it happens on your horizon */}

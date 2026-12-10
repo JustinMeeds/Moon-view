@@ -53,7 +53,7 @@ export function LunarDistanceCard({ data, nightMode = false }: LunarDistanceCard
               style={{ width: `${percentClose}%` }}
             />
           </div>
-          <div className="flex justify-between text-[10px] text-white/30">
+          <div className="flex justify-between text-[10px] text-white/55">
             <span>Apogee {MOON_MAX_KM.toLocaleString()} km</span>
             <span>Perigee {MOON_MIN_KM.toLocaleString()} km</span>
           </div>
@@ -66,7 +66,7 @@ export function LunarDistanceCard({ data, nightMode = false }: LunarDistanceCard
               <p className="text-white font-medium">
                 {daysToPerigee === 0 ? "Today" : daysToPerigee === 1 ? "Tomorrow" : `in ${daysToPerigee} days`}
               </p>
-              <p className="text-[10px] text-white/30">
+              <p className="text-[10px] text-white/55">
                 {formatDateLabel(nextPerigee)}{nextPerigeeKm ? ` · ${nextPerigeeKm.toLocaleString()} km` : ""}
               </p>
             </div>

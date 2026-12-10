@@ -118,7 +118,7 @@ export default function HomePage() {
         </Button>
         <div className="flex-1 text-center">
           <p className="text-sm font-medium text-white">{dayLabel}</p>
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-white/60">
             {formatDateLabel(displayDate)}{isToday ? ` · ${formatTime(now, use24h)}` : ""}
           </p>
         </div>
@@ -165,24 +165,24 @@ export default function HomePage() {
             <span className="text-2xl leading-none">{moonPhase.emoji}</span>
             <div>
               <p className="text-sm text-white/70 leading-tight">{moonPhase.label}</p>
-              <p className="text-xs text-white/30">{Math.round(moonPhase.fraction * 100)}% lit</p>
+              <p className="text-xs text-white/55">{Math.round(moonPhase.fraction * 100)}% lit</p>
             </div>
           </div>
 
           <div>
-            <p className="text-[10px] text-white/40 uppercase tracking-widest">Direction</p>
+            <p className="text-[10px] text-white/60 uppercase tracking-widest">Direction</p>
             <p className="text-2xl font-bold tracking-tight text-white leading-tight">
               {directionLabel}
             </p>
           </div>
 
           <div>
-            <p className="text-[10px] text-white/40 uppercase tracking-widest">Altitude</p>
-            <p className={`text-2xl font-bold leading-tight ${moonPos.isVisible ? "text-white" : "text-white/40"}`}>
+            <p className="text-[10px] text-white/60 uppercase tracking-widest">Altitude</p>
+            <p className={`text-2xl font-bold leading-tight ${moonPos.isVisible ? "text-white" : "text-white/60"}`}>
               {formatAltitude(moonPos.altitudeDeg)}
             </p>
             {lunarDist && (
-              <p className="text-[10px] text-white/30 mt-0.5">
+              <p className="text-[10px] text-white/55 mt-0.5">
                 {lunarDist.distanceKm.toLocaleString()} km · {lunarDist.percentClose}% close
                 {lunarDist.isSupermoon && <span className="text-amber-400 ml-1">· Supermoon</span>}
               </p>
@@ -216,7 +216,7 @@ export default function HomePage() {
             </button>
           )}
           {compassPermission === "denied" && (
-            <p className="text-[10px] text-white/30">Compass denied</p>
+            <p className="text-[10px] text-white/55">Compass denied</p>
           )}
         </div>
       </div>
@@ -231,7 +231,7 @@ export default function HomePage() {
                 <Sunrise className="w-4 h-4 text-amber-400" />
               </div>
               <div>
-                <p className="text-[10px] text-white/40 uppercase tracking-wide">Moonrise</p>
+                <p className="text-[10px] text-white/60 uppercase tracking-wide">Moonrise</p>
                 <p className="text-base font-semibold text-white">
                   {moonTimes.rise ? formatTime(moonTimes.rise, use24h) : moonTimes.alwaysUp ? "Always up" : "—"}
                 </p>
@@ -242,7 +242,7 @@ export default function HomePage() {
                 <Sunset className="w-4 h-4 text-indigo-400" />
               </div>
               <div>
-                <p className="text-[10px] text-white/40 uppercase tracking-wide">Moonset</p>
+                <p className="text-[10px] text-white/60 uppercase tracking-wide">Moonset</p>
                 <p className="text-base font-semibond text-white">
                   {moonTimes.set ? formatTime(moonTimes.set, use24h) : moonTimes.alwaysDown ? "Always down" : "—"}
                 </p>
@@ -269,7 +269,7 @@ export default function HomePage() {
                 <div className="flex items-center gap-2 text-sm">
                   <span className={`text-base ${meta.color}`}>{meta.symbol}</span>
                   <span className="text-white">Moon near {nextConj.planet}</span>
-                  <span className="text-white/40 ml-auto">
+                  <span className="text-white/60 ml-auto">
                     {daysAway === 0 ? "Today" : daysAway === 1 ? "Tomorrow" : `in ${daysAway}d`}
                   </span>
                 </div>
@@ -279,7 +279,7 @@ export default function HomePage() {
               <div className="flex items-center gap-2 text-sm">
                 <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
                 <span className="text-white">{skyEvents[0].label}</span>
-                <span className="text-white/40 ml-auto">{formatTime(skyEvents[0].time, use24h)}</span>
+                <span className="text-white/60 ml-auto">{formatTime(skyEvents[0].time, use24h)}</span>
               </div>
             )}
           </CardContent>

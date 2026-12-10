@@ -28,7 +28,7 @@ export function SkyEventsCard({ events, use24h, nightMode = false }: SkyEventsCa
       <CardHeader><CardTitle>Sky Overlaps Today</CardTitle></CardHeader>
       <CardContent>
         {events.length === 0 ? (
-          <p className="text-sm text-white/40">No special sun–moon overlaps today</p>
+          <p className="text-sm text-white/60">No special sun–moon overlaps today</p>
         ) : (
           <div className="space-y-3">
             {events.map((ev, i) => (
@@ -39,7 +39,7 @@ export function SkyEventsCard({ events, use24h, nightMode = false }: SkyEventsCa
                 <div className="flex-1 min-w-0">
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="text-sm font-medium text-white leading-tight">{ev.label}</p>
-                    <p className="text-[10px] text-white/40 shrink-0">{formatTime(ev.time, use24h)}</p>
+                    <p className="text-[10px] text-white/60 shrink-0">{formatTime(ev.time, use24h)}</p>
                   </div>
                   <p className="text-xs text-white/50 mt-0.5">{ev.detail}</p>
                 </div>

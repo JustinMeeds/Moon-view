@@ -21,7 +21,7 @@ export function BottomNav() {
   const { nightMode } = preferences;
 
   const activeColor   = nightMode ? "text-[#ff3300]"          : "text-indigo-400";
-  const inactiveColor = nightMode ? "text-[rgba(180,30,0,0.45)]" : "text-white/40";
+  const inactiveColor = nightMode ? "text-[rgba(180,30,0,0.45)]" : "text-white/60";
   const glowClass     = nightMode
     ? "drop-shadow-[0_0_6px_rgba(255,50,0,0.9)]"
     : "drop-shadow-[0_0_6px_rgba(129,140,248,0.8)]";

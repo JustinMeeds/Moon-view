@@ -150,7 +150,7 @@ export default function CalendarPage() {
         {/* Day-of-week headers */}
         <div className="grid grid-cols-7 mb-1">
           {DAY_HEADERS.map((h) => (
-            <div key={h} className="text-center text-[10px] text-white/30 uppercase tracking-widest py-1">
+            <div key={h} className="text-center text-[10px] text-white/55 uppercase tracking-widest py-1">
               {h}
             </div>
           ))}
@@ -214,7 +214,7 @@ export default function CalendarPage() {
               >
                 View night <ArrowRight className="w-3 h-3" />
               </button>
-              <button onClick={() => { setSelectedDate(null); setActivePoint(null); }} className="text-white/30 hover:text-white/70 transition-colors">
+              <button onClick={() => { setSelectedDate(null); setActivePoint(null); }} className="text-white/55 hover:text-white/70 transition-colors">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -223,18 +223,18 @@ export default function CalendarPage() {
           {/* Quick stats row */}
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="bg-white/5 border border-white/10 rounded-xl py-2 px-1">
-              <p className="text-[10px] text-white/40 uppercase tracking-widest mb-0.5">Phase</p>
+              <p className="text-[10px] text-white/60 uppercase tracking-widest mb-0.5">Phase</p>
               <p className="text-xl">{summary.phase.emoji}</p>
               <p className="text-[10px] text-white/50 mt-0.5">{Math.round(summary.phase.fraction * 100)}%</p>
             </div>
             <div className="bg-white/5 border border-white/10 rounded-xl py-2 px-1">
-              <p className="text-[10px] text-white/40 uppercase tracking-widest mb-0.5">Rise</p>
+              <p className="text-[10px] text-white/60 uppercase tracking-widest mb-0.5">Rise</p>
               <p className="text-sm font-semibold text-white leading-tight mt-0.5">
                 {moonTimesSelected?.rise ? formatTime(moonTimesSelected.rise, use24h) : "—"}
               </p>
             </div>
             <div className="bg-white/5 border border-white/10 rounded-xl py-2 px-1">
-              <p className="text-[10px] text-white/40 uppercase tracking-widest mb-0.5">Set</p>
+              <p className="text-[10px] text-white/60 uppercase tracking-widest mb-0.5">Set</p>
               <p className="text-sm font-semibold text-white leading-tight mt-0.5">
                 {moonTimesSelected?.set ? formatTime(moonTimesSelected.set, use24h) : "—"}
               </p>
@@ -245,17 +245,17 @@ export default function CalendarPage() {
           {current && (
             <div className="flex items-center justify-between bg-white/5 border border-white/10 rounded-2xl px-4 py-3">
               <div className="text-center">
-                <p className="text-[10px] text-white/40 uppercase tracking-widest mb-0.5">Time</p>
+                <p className="text-[10px] text-white/60 uppercase tracking-widest mb-0.5">Time</p>
                 <p className="text-base font-bold text-white">{formatTime(current.time, use24h)}</p>
               </div>
               <div className="text-center">
-                <p className="text-[10px] text-white/40 uppercase tracking-widest mb-0.5">Alt</p>
-                <p className={`text-base font-bold ${current.isVisible ? "text-white" : "text-white/40"}`}>
+                <p className="text-[10px] text-white/60 uppercase tracking-widest mb-0.5">Alt</p>
+                <p className={`text-base font-bold ${current.isVisible ? "text-white" : "text-white/60"}`}>
                   {formatAltitude(current.altitudeDeg)}
                 </p>
               </div>
               <div className="text-center">
-                <p className="text-[10px] text-white/40 uppercase tracking-widest mb-0.5">Dir</p>
+                <p className="text-[10px] text-white/60 uppercase tracking-widest mb-0.5">Dir</p>
                 <p className="text-base font-bold text-indigo-300">{formatDir(current)}</p>
               </div>
             </div>
@@ -357,7 +357,7 @@ export default function CalendarPage() {
 
       {/* Empty state */}
       {!selectedDate && (
-        <p className="text-center text-sm text-white/30 py-4">
+        <p className="text-center text-sm text-white/55 py-4">
           Tap any day to see moon details
         </p>
       )}
