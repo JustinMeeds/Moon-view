@@ -3,13 +3,14 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Moon, BarChart2, CalendarDays, Settings, Eye, EyeOff, Sparkles } from "lucide-react";
+import { Moon, BarChart2, CalendarDays, Settings, Eye, EyeOff, Sparkles, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/context/AppContext";
 
 const NAV_ITEMS = [
   { href: "/",         label: "Now",      icon: Moon },
   { href: "/tonight",  label: "Tonight",  icon: BarChart2 },
+  { href: "/sun",      label: "Sun",      icon: Sun },
   { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/events",   label: "Events",   icon: Sparkles },
   { href: "/settings", label: "Settings", icon: Settings },
@@ -21,7 +22,7 @@ export function BottomNav() {
   const { nightMode } = preferences;
 
   const activeColor   = nightMode ? "text-[#ff3300]"          : "text-indigo-400";
-  const inactiveColor = nightMode ? "text-[rgba(180,30,0,0.45)]" : "text-white/40";
+  const inactiveColor = nightMode ? "text-[rgba(180,30,0,0.45)]" : "text-white/60";
   const glowClass     = nightMode
     ? "drop-shadow-[0_0_6px_rgba(255,50,0,0.9)]"
     : "drop-shadow-[0_0_6px_rgba(129,140,248,0.8)]";

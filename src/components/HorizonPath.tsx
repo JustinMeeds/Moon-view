@@ -83,7 +83,7 @@ export function HorizonPath({
   // Night mode colors — same palette as SkyDome
   const lineColor    = nightMode ? "rgba(200,0,0,0.18)"  : "rgba(255,255,255,0.1)";
   const tapeLabel    = nightMode ? "rgba(200,40,0,0.5)"  : "rgba(255,255,255,0.35)";
-  const altLabelC    = nightMode ? "rgba(200,30,0,0.35)" : "rgba(255,255,255,0.2)";
+  const altLabelC    = nightMode ? "rgba(200,30,0,0.35)" : "rgba(255,255,255,0.55)";
   const pathColor    = nightMode ? "#cc2000"             : "#818cf8";
   const pathFill     = nightMode ? "rgba(180,0,0,0.08)"  : "rgba(129,140,248,0.07)";
   const riseSetColor = nightMode ? "rgba(220,50,0,0.8)"  : "rgba(253,224,71,0.85)";
@@ -414,7 +414,7 @@ export function HorizonPath({
         {liveHeading && panCenter == null && (
           <g>
             <line x1={W / 2} y1={TOP_PAD} x2={W / 2} y2={HORIZON_Y + 34} stroke={facingColor} strokeWidth={1} strokeDasharray="2 4" />
-            <text x={W / 2} y={TOP_PAD - 4} textAnchor="middle" fontSize={8} fill={facingColor} fontFamily="system-ui">
+            <text x={W / 2} y={TOP_PAD - 4} textAnchor="middle" fontSize={8} fill={nightMode ? facingColor : "rgba(255,255,255,0.55)"} fontFamily="system-ui">
               facing {Math.round(headingDeg!)}°
             </text>
           </g>

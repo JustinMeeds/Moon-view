@@ -1,6 +1,6 @@
 import * as Astronomy from "astronomy-engine";
 import { Location, getMoonPosition, getMoonTimes, getMoonPhase } from "./moon";
-import { localDayLengthDays } from "./utils";
+import { azimuthToCardinal, localDayLengthDays } from "./utils";
 
 export interface SunTimes {
   sunrise: Date | null;
@@ -130,4 +130,100 @@ export function getSkyEvents(date: Date, loc: Location): SkyEvent[] {
   }
 
   return events.sort((a, b) => a.time.getTime() - b.time.getTime());
+}
+
+// ── Sun tab ──────────────────────────────────────────────────────────────────
+
+export interface SunPosition {
+  altitudeDeg: number;
+  azimuthDeg: number;
+  cardinal: string;
+  isUp: boolean;
+}
+
+/** A window of time; either end is null when the sun never crosses that altitude that day. */
+export interface TimeWindow {
+  start: Date | null;
+  end: Date | null;
+}
+
+/**
+ * Photographer's light windows for one local day.
+ * Golden hour: sun between −4° and +6°. Blue hour: sun between −6° and −4°.
+ * Uses the same local-day search span as getSunTimes, so DST days are covered.
+ */
+export interface SunDay extends SunTimes {
+  goldenMorning: TimeWindow;
+  goldenEvening: TimeWindow;
+  blueMorning: TimeWindow;
+  blueEvening: TimeWindow;
+  /** ms between sunrise and sunset, null when the sun does not both rise and set */
+  dayLengthMs: number | null;
+  /** Sun altitude at solar noon */
+  noonAltitudeDeg: number | null;
+  /** No sunrise or sunset: true = sun up all day (midnight sun), false = down all day (polar night) */
+  alwaysUp: boolean;
+  alwaysDown: boolean;
+}
+
+export const GOLDEN_LOW_DEG = -4;
+export const GOLDEN_HIGH_DEG = 6;
+export const BLUE_LOW_DEG = -6;
+
+export function getSunPosition(date: Date, loc: Location): SunPosition {
+  const obs = new Astronomy.Observer(loc.lat, loc.lng, 0);
+  const eq = Astronomy.Equator(Astronomy.Body.Sun, date, obs, true, true);
+  const hor = Astronomy.Horizon(date, obs, eq.ra, eq.dec);
+  return {
+    altitudeDeg: hor.altitude,
+    azimuthDeg: hor.azimuth,
+    cardinal: azimuthToCardinal(hor.azimuth),
+    isUp: hor.altitude > 0,
+  };
+}
+
+export function getSunDay(date: Date, loc: Location): SunDay {
+  const base = getSunTimes(date, loc);
+  const obs = new Astronomy.Observer(loc.lat, loc.lng, 0);
+  const dayStart = new Date(date);
+  dayStart.setHours(0, 0, 0, 0);
+  const dayLen = localDayLengthDays(dayStart);
+  const atAlt = (direction: 1 | -1, altitudeDeg: number): Date | null =>
+    Astronomy.SearchAltitude(Astronomy.Body.Sun, obs, direction, dayStart, dayLen, altitudeDeg)?.date ?? null;
+
+  const goldenLowRise = atAlt(+1, GOLDEN_LOW_DEG);
+  const goldenLowSet = atAlt(-1, GOLDEN_LOW_DEG);
+
+  let alwaysUp = false;
+  let alwaysDown = false;
+  if (!base.sunrise && !base.sunset) {
+    const noonAlt = getSunPosition(base.solarNoon ?? new Date(dayStart.getTime() + 12 * 3_600_000), loc).altitudeDeg;
+    if (noonAlt > 0) alwaysUp = true;
+    else alwaysDown = true;
+  }
+
+  return {
+    ...base,
+    goldenMorning: { start: goldenLowRise, end: base.goldenHourMorningEnd },
+    goldenEvening: { start: base.goldenHourEveningStart, end: goldenLowSet },
+    blueMorning: { start: base.dawn, end: goldenLowRise },
+    blueEvening: { start: goldenLowSet, end: base.dusk },
+    dayLengthMs:
+      base.sunrise && base.sunset && base.sunset > base.sunrise
+        ? base.sunset.getTime() - base.sunrise.getTime()
+        : null,
+    noonAltitudeDeg: base.solarNoon ? getSunPosition(base.solarNoon, loc).altitudeDeg : null,
+    alwaysUp,
+    alwaysDown,
+  };
+}
+
+export type SunPhase = "night" | "blue" | "golden" | "day";
+
+/** Which light the sky is in at a given sun altitude */
+export function sunPhaseAt(altitudeDeg: number): SunPhase {
+  if (altitudeDeg >= GOLDEN_HIGH_DEG) return "day";
+  if (altitudeDeg >= GOLDEN_LOW_DEG) return "golden";
+  if (altitudeDeg >= BLUE_LOW_DEG) return "blue";
+  return "night";
 }

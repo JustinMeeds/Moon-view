@@ -76,12 +76,12 @@ export function PlanMyShot({ location, use24h, nightMode = false }: PlanMyShotPr
 
         {results !== null && (
           results.length === 0 ? (
-            <p className="text-sm text-white/40">
+            <p className="text-sm text-white/60">
               No moonrises or moonsets within 4° of {azNum.toFixed(0)}° {cardinal} in the next 60 days.
             </p>
           ) : (
             <div className="space-y-2">
-              <p className="text-[10px] text-white/30 uppercase tracking-widest">
+              <p className="text-[10px] text-white/55 uppercase tracking-widest">
                 {results.length} match{results.length !== 1 ? "es" : ""} · next 60 days · ±4°
               </p>
               {results.map((r, i) => (
@@ -95,7 +95,7 @@ export function PlanMyShot({ location, use24h, nightMode = false }: PlanMyShotPr
                     <p className="text-sm text-white font-medium">
                       {r.type === "rise" ? "Moonrise" : "Moonset"} — {formatDateLabel(r.time)}
                     </p>
-                    <p className="text-xs text-white/40">
+                    <p className="text-xs text-white/60">
                       {formatTime(r.time, use24h)} · {r.azimuthDeg}° ({azimuthToCardinal(r.azimuthDeg)}) · {r.deltaDeg}° off target
                     </p>
                   </div>

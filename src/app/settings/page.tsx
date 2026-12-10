@@ -200,7 +200,7 @@ export default function SettingsPage() {
           <p className={`font-semibold text-sm ${preferences.nightMode ? "text-[#ff3300]" : "text-white"}`}>
             Night Mode {preferences.nightMode ? "On" : "Off"}
           </p>
-          <p className="text-xs text-white/40 mt-0.5">
+          <p className="text-xs text-white/60 mt-0.5">
             Black background, red linework — preserves dark adaptation
           </p>
         </div>
@@ -274,13 +274,13 @@ export default function SettingsPage() {
           {/* Saved locations list */}
           {savedLocations.length > 0 && (
             <div className="space-y-2 pt-1">
-              <p className="text-[10px] text-white/40 uppercase tracking-widest">Saved</p>
+              <p className="text-[10px] text-white/60 uppercase tracking-widest">Saved</p>
               {savedLocations.map((loc) => (
                 <div
                   key={loc.id}
                   className="flex items-center gap-2 bg-white/5 rounded-xl px-3 py-2"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-white/40 shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-white/60 shrink-0" />
                   <span
                     className="text-sm text-white/80 flex-1 cursor-pointer hover:text-white truncate"
                     onClick={() => handleUseLocation(loc)}
@@ -289,7 +289,7 @@ export default function SettingsPage() {
                   </span>
                   <button
                     onClick={() => handleDeleteLocation(loc.id)}
-                    className="text-white/30 hover:text-red-400 transition-colors ml-1"
+                    className="text-white/55 hover:text-red-400 transition-colors ml-1"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -316,7 +316,7 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <p className="text-sm text-white">{user.email}</p>
-                  <p className="text-xs text-white/40">Signed in</p>
+                  <p className="text-xs text-white/60">Signed in</p>
                 </div>
               </div>
               <Button
@@ -362,7 +362,7 @@ export default function SettingsPage() {
                   <button
                     type="button"
                     onClick={() => { setIsSignUp(!isSignUp); setAuthError(null); }}
-                    className="w-full text-xs text-white/40 hover:text-white/70 transition-colors"
+                    className="w-full text-xs text-white/60 hover:text-white/70 transition-colors"
                   >
                     {isSignUp ? "Already have an account? Sign in" : "No account? Create one"}
                   </button>

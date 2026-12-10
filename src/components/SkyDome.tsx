@@ -46,7 +46,7 @@ export function SkyDome({
 
   // Night mode colors
   const ringColor    = nightMode ? "rgba(200,0,0,0.18)"  : "rgba(255,255,255,0.1)";
-  const altLabelC    = nightMode ? "rgba(200,30,0,0.35)" : "rgba(255,255,255,0.2)";
+  const altLabelC    = nightMode ? "rgba(200,30,0,0.35)" : "rgba(255,255,255,0.55)";
   const pathColor    = nightMode ? "#cc2000"             : "#818cf8";
   const pathFill     = nightMode ? "rgba(180,0,0,0.08)"  : "rgba(129,140,248,0.07)";
   const riseSetColor = nightMode ? "rgba(220,50,0,0.8)"  : "rgba(253,224,71,0.85)";
@@ -64,7 +64,7 @@ export function SkyDome({
         className="flex items-center justify-center rounded-2xl border border-white/10"
         style={{ width: size, height: size, margin: "0 auto" }}
       >
-        <p className="text-xs text-white/40">Moon below horizon all night</p>
+        <p className="text-xs text-white/60">Moon below horizon all night</p>
       </div>
     );
   }

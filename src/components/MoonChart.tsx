@@ -71,7 +71,7 @@ export function MoonChart({ data, moonrise, moonset, peak, use24h, nightMode = f
   const riseColor  = nightMode ? "rgba(180,30,0,0.55)" : "rgba(253,224,71,0.5)";
   const setColor   = nightMode ? "rgba(180,30,0,0.35)" : "rgba(253,224,71,0.3)";
   const peakColor  = nightMode ? "rgba(180,40,0,0.55)" : "rgba(165,180,252,0.5)";
-  const tickColor  = nightMode ? "rgba(200,40,0,0.4)"  : "rgba(255,255,255,0.25)";
+  const tickColor  = nightMode ? "rgba(200,40,0,0.4)"  : "rgba(255,255,255,0.55)";
   const dotFill    = nightMode ? "#ff3300" : "#a5b4fc";
   const dotBorder  = nightMode ? "#200000" : "#1e1b4b";
 
@@ -151,7 +151,7 @@ export function MoonChart({ data, moonrise, moonset, peak, use24h, nightMode = f
       {/* Slider scrubber */}
       <div className="px-1">
         {activeIndex === null && (
-          <p className="text-center text-[10px] text-white/25 mb-1 tracking-wide">Drag to explore</p>
+          <p className="text-center text-[10px] text-white/55 mb-1 tracking-wide">Drag to explore</p>
         )}
         <input
           ref={sliderRef}

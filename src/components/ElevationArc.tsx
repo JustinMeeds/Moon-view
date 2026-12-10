@@ -28,7 +28,7 @@ export function ElevationArc({ moonAltitudeDeg, tiltDeg, nightMode = false }: El
 
   const barColor   = nightMode ? "rgba(200,0,0,0.18)"  : "rgba(255,255,255,0.12)";
   const tickColor  = nightMode ? "rgba(200,0,0,0.28)"  : "rgba(255,255,255,0.18)";
-  const labelColor = nightMode ? "rgba(200,0,0,0.35)"  : "rgba(255,255,255,0.22)";
+  const labelColor = nightMode ? "rgba(200,0,0,0.35)"  : "rgba(255,255,255,0.55)";
   const moonColor  = moonVisible
     ? (nightMode ? "rgba(255,60,0,0.9)"  : "rgba(253,224,71,0.95)")
     : (nightMode ? "rgba(100,0,0,0.3)"   : "rgba(255,255,255,0.18)");
@@ -76,7 +76,7 @@ export function ElevationArc({ moonAltitudeDeg, tiltDeg, nightMode = false }: El
         <p className={`text-[8px] leading-none ${
           isAligned
             ? (nightMode ? "text-orange-300 font-medium" : "text-indigo-300 font-medium")
-            : "text-white/25"
+            : "text-white/55"
         }`}>
           {isAligned
             ? "✓ on target"
