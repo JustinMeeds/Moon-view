@@ -61,7 +61,7 @@ export default function ExplorePage() {
     <div className="px-4 pt-6 space-y-5">
       <div>
         <h1 className="text-xl font-bold text-white">Date Explorer</h1>
-        <p className="text-xs text-white/40 mt-0.5">Pick any date to explore the Moon</p>
+        <p className="text-xs text-white/60 mt-0.5">Pick any date to explore the Moon</p>
       </div>
 
       {/* Date picker */}
@@ -92,17 +92,17 @@ export default function ExplorePage() {
       {current && (
         <div className="flex items-center justify-between bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
           <div className="text-center">
-            <p className="text-[10px] text-white/40 uppercase tracking-widest mb-1">Time</p>
+            <p className="text-[10px] text-white/60 uppercase tracking-widest mb-1">Time</p>
             <p className="text-base font-bold text-white">{formatTime(current.time, use24h)}</p>
           </div>
           <div className="text-center">
-            <p className="text-[10px] text-white/40 uppercase tracking-widest mb-1">Alt</p>
-            <p className={`text-base font-bold ${current.isVisible ? "text-white" : "text-white/40"}`}>
+            <p className="text-[10px] text-white/60 uppercase tracking-widest mb-1">Alt</p>
+            <p className={`text-base font-bold ${current.isVisible ? "text-white" : "text-white/60"}`}>
               {formatAltitude(current.altitudeDeg)}
             </p>
           </div>
           <div className="text-center">
-            <p className="text-[10px] text-white/40 uppercase tracking-widest mb-1">Dir</p>
+            <p className="text-[10px] text-white/60 uppercase tracking-widest mb-1">Dir</p>
             <p className="text-base font-bold text-indigo-300">{formatDir(current)}</p>
           </div>
         </div>
@@ -151,7 +151,7 @@ export default function ExplorePage() {
               </button>
             </p>
           )}
-          <p className="text-[10px] text-white/30 text-center mt-1">
+          <p className="text-[10px] text-white/55 text-center mt-1">
             {heading != null
               ? "Rotates with your compass — triangle shows direction you're facing"
               : "Polar view — N at top, horizon at edge. Drag the chart slider to move the dot."}

@@ -98,7 +98,7 @@ export default function TonightPage() {
         </Button>
         <div className="flex-1 text-center">
           <h1 className="text-lg font-bold text-white">{dayLabel}</h1>
-          <p className="text-xs text-white/40">{formatDateLabel(baseDate)} · 24-hour view</p>
+          <p className="text-xs text-white/60">{formatDateLabel(baseDate)} · 24-hour view</p>
         </div>
         <Button variant="ghost" size="icon" onClick={() => shiftDay(1)} className="shrink-0 w-9 h-9" aria-label="Next day">
           <ChevronRight className="w-5 h-5" />
@@ -120,21 +120,21 @@ export default function TonightPage() {
       {current && (
         <div className="flex items-center justify-between bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
           <div className="text-center">
-            <p className="text-[10px] text-white/40 uppercase tracking-widest mb-1">Time</p>
+            <p className="text-[10px] text-white/60 uppercase tracking-widest mb-1">Time</p>
             <p className="text-lg font-bold text-white">{formatTime(current.time, use24h)}</p>
           </div>
           <div className="text-center">
-            <p className="text-[10px] text-white/40 uppercase tracking-widest mb-1">Altitude</p>
-            <p className={`text-lg font-bold ${current.isVisible ? "text-white" : "text-white/40"}`}>
+            <p className="text-[10px] text-white/60 uppercase tracking-widest mb-1">Altitude</p>
+            <p className={`text-lg font-bold ${current.isVisible ? "text-white" : "text-white/60"}`}>
               {formatAltitude(current.altitudeDeg)}
             </p>
           </div>
           <div className="text-center">
-            <p className="text-[10px] text-white/40 uppercase tracking-widest mb-1">Direction</p>
+            <p className="text-[10px] text-white/60 uppercase tracking-widest mb-1">Direction</p>
             <p className="text-lg font-bold text-indigo-300">{formatDir(current)}</p>
           </div>
           <div className="text-center">
-            <p className="text-[10px] text-white/40 uppercase tracking-widest mb-1">Status</p>
+            <p className="text-[10px] text-white/60 uppercase tracking-widest mb-1">Status</p>
             {current.isVisible
               ? <Badge variant="success" className="text-[10px] py-0.5">Visible</Badge>
               : <Badge variant="muted" className="text-[10px] py-0.5">Below</Badge>}
@@ -155,7 +155,7 @@ export default function TonightPage() {
             nightMode={nightMode}
             onScrub={handleScrub}
           />
-          <div className="flex gap-4 mt-3 text-[10px] text-white/40">
+          <div className="flex gap-4 mt-3 text-[10px] text-white/60">
             <span className="flex items-center gap-1.5">
               <span className="inline-block w-3 border-t border-dashed border-amber-400/50" />Moonrise/set
             </span>
@@ -197,7 +197,7 @@ export default function TonightPage() {
               </button>
             </p>
           )}
-          <p className="text-[10px] text-white/30 text-center mt-1">
+          <p className="text-[10px] text-white/55 text-center mt-1">
             {heading != null
               ? "Follows your compass — the marker on the horizon line is the moonrise spot"
               : "Your view standing outside — drag to look around, ↑ marks the exact moonrise spot"}
@@ -220,7 +220,7 @@ export default function TonightPage() {
             size={260}
             headingDeg={heading}
           />
-          <p className="text-[10px] text-white/30 text-center mt-1">
+          <p className="text-[10px] text-white/55 text-center mt-1">
             {heading != null
               ? "Rotates with your compass — triangle shows direction you're facing"
               : "Polar view — N at top, horizon at edge. Drag the chart slider to move the dot."}

@@ -55,15 +55,15 @@ export function Countdown({ location, use24h }: CountdownProps) {
             key={i}
             className="flex-1 flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5"
           >
-            <Icon className={`w-4 h-4 shrink-0 ${isImminent ? "text-amber-400" : "text-white/40"}`} />
+            <Icon className={`w-4 h-4 shrink-0 ${isImminent ? "text-amber-400" : "text-white/60"}`} />
             <div className="min-w-0">
-              <p className="text-[10px] text-white/40 uppercase tracking-widest leading-none mb-0.5">
+              <p className="text-[10px] text-white/60 uppercase tracking-widest leading-none mb-0.5">
                 {ev.type === "rise" ? "Moonrise" : "Moonset"}
               </p>
               <p className={`text-sm font-bold leading-tight ${isImminent ? "text-amber-400" : "text-white"}`}>
                 {formatDuration(msUntil)}
               </p>
-              <p className="text-[10px] text-white/30 leading-none mt-0.5">
+              <p className="text-[10px] text-white/55 leading-none mt-0.5">
                 {formatTime(ev.time, use24h)}
               </p>
             </div>

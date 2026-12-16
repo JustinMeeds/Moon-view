@@ -31,7 +31,7 @@ export function ConjunctionsCard({
       <CardHeader><CardTitle>Moon–Planet Conjunctions</CardTitle></CardHeader>
       <CardContent>
         {filtered.length === 0 ? (
-          <p className="text-sm text-white/40">No close conjunctions in the next {withinDays ?? 60} days</p>
+          <p className="text-sm text-white/60">No close conjunctions in the next {withinDays ?? 60} days</p>
         ) : (
           <div className="space-y-3">
             {filtered.map((c, i) => {
@@ -57,7 +57,7 @@ export function ConjunctionsCard({
                       {daysAway === 0 ? "Today" : daysAway === 1 ? "Tomorrow" : `in ${daysAway} days`}
                       {" · "}{formatDateLabel(c.date)}{" · "}{formatTime(c.date, use24h)}
                     </p>
-                    <p className="text-xs text-white/40">
+                    <p className="text-xs text-white/60">
                       {c.separationDeg}° apart · {c.cardinal} sky
                       {c.moonAltitudeDeg > 0 ? ` · ${Math.round(c.moonAltitudeDeg)}° up` : " · below horizon"}
                     </p>
