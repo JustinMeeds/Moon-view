@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ChartPoint } from "@/lib/moon";
+import { ChartPoint, splitAboveHorizon } from "@/lib/moon";
 import { formatTime } from "@/lib/utils";
 
 interface SkyDomeProps {
@@ -57,8 +57,7 @@ export function SkyDome({
   const cardinalOth  = nightMode ? "rgba(200,40,0,0.5)"  : "rgba(255,255,255,0.35)";
 
   // Only draw above-horizon points
-  const abovePoints = data.filter((p) => p.altitudeDeg >= 0);
-  if (abovePoints.length === 0) {
+  if (!data.some((p) => p.altitudeDeg >= 0)) {
     return (
       <div
         className="flex items-center justify-center rounded-2xl border border-white/10"
@@ -69,35 +68,33 @@ export function SkyDome({
     );
   }
 
-  // Build SVG path for moon arc
-  const pathParts = abovePoints.map((p, i) => {
-    const { x, y } = polarToXY(p.altitudeDeg, p.azimuthDeg, cx, cy, maxR);
-    return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
-  });
-  const moonPath = pathParts.join(" ");
+  const nearestTo = (t: number) =>
+    data.reduce((best, p) => (Math.abs(p.timestamp - t) < Math.abs(best.timestamp - t) ? p : best));
 
-  // Close path to horizon for fill
-  const firstP = polarToXY(0, abovePoints[0].azimuthDeg, cx, cy, maxR);
-  const lastP  = polarToXY(0, abovePoints[abovePoints.length - 1].azimuthDeg, cx, cy, maxR);
-  const fillPath = `${moonPath} L${lastP.x.toFixed(1)},${lastP.y.toFixed(1)} L${firstP.x.toFixed(1)},${firstP.y.toFixed(1)} Z`;
+  // One arc per stretch the moon is up. Only a full rise-to-set arc gets a fill; a
+  // stretch cut off at midnight has no horizon end to close against.
+  const arcs = splitAboveHorizon(data).map((seg) => {
+    const d = seg
+      .map((p, i) => {
+        const { x, y } = polarToXY(p.altitudeDeg, p.azimuthDeg, cx, cy, maxR);
+        return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+      })
+      .join(" ");
+    const complete = seg[0] !== data[0] && seg[seg.length - 1] !== data[data.length - 1];
+    return { d, complete };
+  });
 
   // Key points
-  const riseXY = moonrise ? polarToXY(0, abovePoints[0].azimuthDeg, cx, cy, maxR) : null;
-  const setXY  = moonset  ? polarToXY(0, abovePoints[abovePoints.length - 1].azimuthDeg, cx, cy, maxR) : null;
+  const riseXY = moonrise ? polarToXY(0, nearestTo(moonrise.getTime()).azimuthDeg, cx, cy, maxR) : null;
+  const setXY  = moonset  ? polarToXY(0, nearestTo(moonset.getTime()).azimuthDeg, cx, cy, maxR) : null;
   const peakXY = peak     ? polarToXY(peak.altitudeDeg, peak.azimuthDeg, cx, cy, maxR) : null;
 
-  // Highlighted/current position
-  let highlightXY: { x: number; y: number } | null = null;
-  if (highlightTime) {
-    const ht = highlightTime.getTime();
-    const closest = abovePoints.reduce<ChartPoint | null>((best, p) => {
-      if (!best) return p;
-      return Math.abs(p.timestamp - ht) < Math.abs(best.timestamp - ht) ? p : best;
-    }, null);
-    if (closest && closest.altitudeDeg >= 0) {
-      highlightXY = polarToXY(closest.altitudeDeg, closest.azimuthDeg, cx, cy, maxR);
-    }
-  }
+  // Highlighted/current position, hidden while the moon is down
+  const highlight = highlightTime ? nearestTo(highlightTime.getTime()) : null;
+  const highlightXY =
+    highlight && highlight.altitudeDeg >= 0
+      ? polarToXY(highlight.altitudeDeg, highlight.azimuthDeg, cx, cy, maxR)
+      : null;
 
   // Altitude rings at 30° and 60°
   const ring30 = ((90 - 30) / 90) * maxR;
@@ -170,10 +167,18 @@ export function SkyDome({
           );
         })}
 
-        {/* Moon path fill */}
-        <path d={fillPath} fill={pathFill} />
-        {/* Moon path stroke */}
-        <path d={moonPath} fill="none" stroke={pathColor} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        {/* Moon path */}
+        {arcs.map(({ d, complete }) => (
+          <path
+            key={d}
+            d={d}
+            fill={complete ? pathFill : "none"}
+            stroke={pathColor}
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ))}
 
         {/* Moonrise marker */}
         {riseXY && moonrise && (

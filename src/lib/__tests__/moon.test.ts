@@ -6,6 +6,7 @@ import {
   getLunarDistance,
   buildNightChart,
   findDatesForAzimuth,
+  splitAboveHorizon,
 } from "../moon";
 import {
   NYC,
@@ -270,5 +271,23 @@ describe("findDatesForAzimuth", () => {
       expect(diffDays).toBeGreaterThanOrEqual(-1);
       expect(diffDays).toBeLessThanOrEqual(days + 1);
     }
+  });
+});
+
+describe("splitAboveHorizon", () => {
+  it("keeps the two stretches apart when the moon sets and rises again in one day", () => {
+    const { chartPoints } = buildNightChart(new Date("2026-07-14T12:00:00Z"), NYC);
+    const segments = splitAboveHorizon(chartPoints);
+    // Moonset 00:19, moonrise 09:31, so the day holds two stretches
+    expect(segments).toHaveLength(2);
+    for (const seg of segments) {
+      for (let i = 1; i < seg.length; i++) {
+        expect(seg[i].timestamp - seg[i - 1].timestamp).toBe(15 * 60_000);
+      }
+    }
+  });
+
+  it("returns nothing when the moon stays down", () => {
+    expect(splitAboveHorizon([])).toEqual([]);
   });
 });

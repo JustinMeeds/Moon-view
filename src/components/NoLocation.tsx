@@ -3,23 +3,9 @@
 import React, { useState } from "react";
 import { MapPin, Navigation } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { geocode, PLACE_LOOKUP_FAILED, PLACE_NOT_FOUND } from "@/lib/geocode";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-
-async function geocode(query: string) {
-  const res = await fetch(
-    `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`,
-    { headers: { "Accept-Language": "en" } }
-  );
-  const data = await res.json();
-  if (!data.length) return null;
-  const r = data[0];
-  return {
-    lat: parseFloat(r.lat),
-    lng: parseFloat(r.lon),
-    label: r.display_name.split(",").slice(0, 2).join(", "),
-  };
-}
 
 export function NoLocation() {
   const { requestLocation, setManualLocation, locationError, locationLoading } = useApp();
@@ -33,11 +19,11 @@ export function NoLocation() {
     setGeocoding(true);
     setError(null);
     try {
-      const r = await geocode(query);
+      const r = await geocode(query.trim());
       if (r) setManualLocation(r);
-      else setError("Location not found. Try a different name.");
+      else setError(PLACE_NOT_FOUND);
     } catch {
-      setError("Geocoding failed. Check your connection.");
+      setError(PLACE_LOOKUP_FAILED);
     }
     setGeocoding(false);
   };
@@ -46,9 +32,10 @@ export function NoLocation() {
     <div className="flex flex-col items-center justify-center min-h-[60vh] px-6 gap-6 text-center">
       <div className="text-6xl">🌙</div>
       <div>
-        <h2 className="text-xl font-bold text-white mb-2">Where are you?</h2>
-        <p className="text-sm text-white/50">
-          Moon Tracker needs your location to calculate positions.
+        <h1 className="text-xl font-bold text-white mb-2">Find the Moon</h1>
+        <p className="text-sm text-white/70 max-w-xs">
+          See where it is right now, when it rises, and how high it gets tonight.
+          It depends on where you&apos;re standing, so start with your location.
         </p>
       </div>
 
@@ -71,8 +58,8 @@ export function NoLocation() {
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Enter city or address…"
-            aria-label="City or address"
+            placeholder="Type a town or address…"
+            aria-label="Town or address"
             disabled={geocoding}
           />
           <Button type="submit" disabled={geocoding || !query.trim()} aria-label="Search for this location">
@@ -81,6 +68,11 @@ export function NoLocation() {
         </form>
         {error && <p role="alert" className="text-xs text-red-400 mt-2">{error}</p>}
       </div>
+
+      <p className="text-xs text-white/60 max-w-xs">
+        Free, with no account. Your location stays on this device. If you type a
+        place, only that name goes to OpenStreetMap to look it up.
+      </p>
     </div>
   );
 }
