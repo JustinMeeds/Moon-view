@@ -86,6 +86,8 @@ export function MoonChart({ data, moonrise, moonset, peak, use24h, nightMode = f
     [data, onScrub]
   );
 
+  // Until someone drags, rest the thumb on the peak, which is what the page describes
+  const restIndex = peak ? Math.max(0, data.findIndex((p) => p.timestamp === peak.timestamp)) : 0;
   const activePoint = activeIndex !== null ? data[activeIndex] : null;
 
   return (
@@ -159,7 +161,7 @@ export function MoonChart({ data, moonrise, moonset, peak, use24h, nightMode = f
           aria-label="Time of day"
           min={0}
           max={data.length - 1}
-          value={activeIndex ?? 0}
+          value={activeIndex ?? restIndex}
           onChange={handleSliderChange}
           className="w-full cursor-pointer"
         />

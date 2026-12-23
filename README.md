@@ -61,6 +61,7 @@ Edit `.env.local`. Supabase is **optional** — the app works fully without it:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+NEXT_PUBLIC_ENABLE_ACCOUNTS=true   # Account section stays hidden without this
 ```
 
 ### 3. Run development server

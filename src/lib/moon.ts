@@ -214,6 +214,26 @@ export function findDatesForAzimuth(
   return results;
 }
 
+/**
+ * Split chart points into the separate stretches when the moon is up. A calendar day
+ * often holds two (up until morning, back in the afternoon), and joining them would
+ * draw a line across sky the moon never crossed.
+ */
+export function splitAboveHorizon(points: ChartPoint[]): ChartPoint[][] {
+  const segments: ChartPoint[][] = [];
+  let current: ChartPoint[] = [];
+  for (const p of points) {
+    if (p.altitudeDeg >= 0) {
+      current.push(p);
+    } else if (current.length) {
+      segments.push(current);
+      current = [];
+    }
+  }
+  if (current.length) segments.push(current);
+  return segments;
+}
+
 /** Build chart data for a full 24-hour day: midnight → midnight (15-min steps) */
 export function buildNightChart(date: Date, loc: Location, stepMinutes = 15): NightSummary {
   const start = new Date(date);

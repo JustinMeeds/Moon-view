@@ -5,9 +5,17 @@ import { BottomNav } from "@/components/BottomNav";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import { NightModeApplier } from "@/components/NightModeApplier";
 
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const title = "Moon Tracker";
+const description =
+  "See where the Moon is right now, when it rises and how high it gets tonight. Free, with no account.";
+
 export const metadata: Metadata = {
-  title: "Moon Tracker",
-  description: "Track the Moon — position, visibility, and tonight's altitude chart.",
+  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+  title,
+  description,
+  openGraph: { title, description, type: "website", images: ["/icons/icon-512.png"] },
+  twitter: { card: "summary" },
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,

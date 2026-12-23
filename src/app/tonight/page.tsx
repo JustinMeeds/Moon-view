@@ -120,7 +120,7 @@ export default function TonightPage() {
       {current && (
         <div className="flex items-center justify-between bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
           <div className="text-center">
-            <p className="text-[10px] text-white/60 uppercase tracking-widest mb-1">Time</p>
+            <p className="text-[10px] text-white/60 uppercase tracking-widest mb-1">{activePoint ? "Time" : "Highest at"}</p>
             <p className="text-lg font-bold text-white">{formatTime(current.time, use24h)}</p>
           </div>
           <div className="text-center">
@@ -230,7 +230,7 @@ export default function TonightPage() {
 
       {/* Night summary */}
       <Card>
-        <CardHeader><CardTitle>Night Summary</CardTitle></CardHeader>
+        <CardHeader><CardTitle>{formatDateLabel(baseDate)}, midnight to midnight</CardTitle></CardHeader>
         <CardContent>
           <div className="space-y-3">
             <div className="flex items-center justify-between">

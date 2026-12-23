@@ -8,7 +8,8 @@ const noSubscribe = () => () => {};
 const clientTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 const serverTimeZone = () => "";
 import { useApp } from "@/context/AppContext";
-import { getSupabaseClient, SavedLocation } from "@/lib/supabase";
+import { geocode, PLACE_LOOKUP_FAILED, PLACE_NOT_FOUND } from "@/lib/geocode";
+import { accountsEnabled, getSupabaseClient, SavedLocation } from "@/lib/supabase";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -57,21 +58,6 @@ function Toggle({
   );
 }
 
-async function geocode(query: string) {
-  const res = await fetch(
-    `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`,
-    { headers: { "Accept-Language": "en" } }
-  );
-  const data = await res.json();
-  if (!data.length) return null;
-  const r = data[0];
-  return {
-    lat: parseFloat(r.lat),
-    lng: parseFloat(r.lon),
-    label: r.display_name.split(",").slice(0, 2).join(", "),
-  };
-}
-
 export default function SettingsPage() {
   const {
     location,
@@ -83,6 +69,9 @@ export default function SettingsPage() {
     signIn,
     signOut,
   } = useApp();
+
+  // Someone already signed in keeps the card, so they can still sign out
+  const showAccount = accountsEnabled || user !== null;
 
   // Auth form state
   const timeZone = useSyncExternalStore(noSubscribe, clientTimeZone, serverTimeZone);
@@ -140,9 +129,16 @@ export default function SettingsPage() {
     if (!newLocationQuery.trim()) return;
     setAddingLocation(true);
     setLocationError(null);
-    const result = await geocode(newLocationQuery.trim());
+    let result;
+    try {
+      result = await geocode(newLocationQuery.trim());
+    } catch {
+      setLocationError(PLACE_LOOKUP_FAILED);
+      setAddingLocation(false);
+      return;
+    }
     if (!result) {
-      setLocationError("Location not found.");
+      setLocationError(PLACE_NOT_FOUND);
       setAddingLocation(false);
       return;
     }
@@ -300,41 +296,41 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Auth */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Account</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {user ? (
-            <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-indigo-600/30 flex items-center justify-center">
-                  <span className="text-sm text-indigo-300">
-                    {user.email?.[0]?.toUpperCase() ?? "U"}
-                  </span>
+      {/* Account: only when sign-in is switched on for this deployment */}
+      {showAccount && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Account</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {user ? (
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-indigo-600/30 flex items-center justify-center">
+                    <span className="text-sm text-indigo-300">
+                      {user.email?.[0]?.toUpperCase() ?? "U"}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="text-sm text-white">{user.email}</p>
+                    <p className="text-xs text-white/60">Signed in</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-sm text-white">{user.email}</p>
-                  <p className="text-xs text-white/60">Signed in</p>
-                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={signOut}
+                  className="w-full"
+                >
+                  <LogOut className="w-4 h-4" />
+                  Sign Out
+                </Button>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={signOut}
-                className="w-full"
-              >
-                <LogOut className="w-4 h-4" />
-                Sign Out
-              </Button>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              <p className="text-xs text-white/50">
-                Sign in to save your locations and preferences across devices.
-              </p>
-              {getSupabaseClient() ? (
+            ) : (
+              <div className="space-y-3">
+                <p className="text-xs text-white/50">
+                  Sign in to save your locations and preferences across devices.
+                </p>
                 <form onSubmit={handleAuth} className="space-y-3">
                   <Input
                     type="email"
@@ -367,15 +363,11 @@ export default function SettingsPage() {
                     {isSignUp ? "Already have an account? Sign in" : "No account? Create one"}
                   </button>
                 </form>
-              ) : (
-                <p className="text-xs text-amber-400">
-                  Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to enable auth.
-                </p>
-              )}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {/* About */}
       <Card>
@@ -393,8 +385,18 @@ export default function SettingsPage() {
           </div>
           <div className="flex items-center gap-2">
             <MapPin className="w-4 h-4" />
-            <span>Geocoding by OpenStreetMap Nominatim</span>
+            <span>Place search by OpenStreetMap Nominatim</span>
           </div>
+          <p className="pt-1 text-white/60">
+            Your location stays on this device. If you search for a place, only the
+            name you type goes to OpenStreetMap.
+          </p>
+          <p className="text-white/60">
+            Made by{" "}
+            <a href="https://justinmeeds.com/projects/moon-tracker" className="text-indigo-300 underline underline-offset-2">
+              Justin Meeds
+            </a>
+          </p>
         </CardContent>
       </Card>
     </div>

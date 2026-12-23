@@ -3,24 +3,9 @@
 import React, { useState } from "react";
 import { MapPin, Navigation } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { geocode, PLACE_LOOKUP_FAILED, PLACE_NOT_FOUND } from "@/lib/geocode";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-
-// Simple geocoding via OpenStreetMap Nominatim (no API key needed)
-async function geocode(query: string): Promise<{ lat: number; lng: number; label: string } | null> {
-  try {
-    const res = await fetch(
-      `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`,
-      { headers: { "Accept-Language": "en" } }
-    );
-    const data = await res.json();
-    if (data.length === 0) return null;
-    const r = data[0];
-    return { lat: parseFloat(r.lat), lng: parseFloat(r.lon), label: r.display_name.split(",").slice(0, 2).join(", ") };
-  } catch {
-    return null;
-  }
-}
 
 export function LocationBar() {
   const { location, locationLoading, locationError, requestLocation, setManualLocation } = useApp();
@@ -34,13 +19,17 @@ export function LocationBar() {
     if (!query.trim()) return;
     setGeocoding(true);
     setGeocodeError(null);
-    const result = await geocode(query.trim());
-    if (result) {
-      setManualLocation(result);
-      setEditing(false);
-      setQuery("");
-    } else {
-      setGeocodeError("Location not found. Try a city name or coordinates.");
+    try {
+      const result = await geocode(query.trim());
+      if (result) {
+        setManualLocation(result);
+        setEditing(false);
+        setQuery("");
+      } else {
+        setGeocodeError(PLACE_NOT_FOUND);
+      }
+    } catch {
+      setGeocodeError(PLACE_LOOKUP_FAILED);
     }
     setGeocoding(false);
   };

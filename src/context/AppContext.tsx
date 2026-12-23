@@ -29,6 +29,8 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+/** Label given to a location that came from the device rather than a typed place */
+const DEVICE_LABEL = "Current Location";
 const LOCATION_KEY = "moon_location";
 const PREFS_KEY = "moon_prefs";
 
@@ -98,7 +100,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const loc: Location = {
           lat: pos.coords.latitude,
           lng: pos.coords.longitude,
-          label: "Current Location",
+          label: DEVICE_LABEL,
         };
         setLocation(loc);
         setLocationLoading(false);
@@ -115,6 +117,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
       { timeout: 10000, maximumAge: 5 * 60 * 1000 }
     );
   }, []);
+
+  // Returning visitors who already allowed GPS get a fresh fix. Nobody is prompted on
+  // load, and a place they typed in is never replaced.
+  useEffect(() => {
+    if (!navigator.permissions?.query) return;
+    let cancelled = false;
+    let usesDevice = false;
+    try {
+      const stored = localStorage.getItem(LOCATION_KEY);
+      usesDevice = !!stored && JSON.parse(stored).label === DEVICE_LABEL;
+    } catch {}
+    if (!usesDevice) return;
+    navigator.permissions
+      .query({ name: "geolocation" })
+      .then((status) => {
+        if (!cancelled && status.state === "granted") requestLocation();
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [requestLocation]);
 
   const setManualLocation = useCallback((loc: Location) => {
     setLocation(loc);

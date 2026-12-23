@@ -3,6 +3,13 @@ import { createClient, SupabaseClient } from "@supabase/supabase-js";
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
+/**
+ * Sign-in is off unless a deployment asks for it. The public site promises "no account",
+ * so having the Supabase keys set isn't enough to show it.
+ */
+export const accountsEnabled =
+  process.env.NEXT_PUBLIC_ENABLE_ACCOUNTS === "true" && !!supabaseUrl && !!supabaseAnonKey;
+
 // Singleton client for client-side usage — null if env vars are not set
 let client: SupabaseClient | null = null;
 

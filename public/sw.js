@@ -1,10 +1,13 @@
 // Moon Tracker Service Worker
-const CACHE_NAME = "moon-tracker-v1";
+const CACHE_NAME = "moon-tracker-v2";
 
 // Shell assets to cache immediately on install
 const PRECACHE_URLS = [
   "/",
   "/tonight",
+  "/sun",
+  "/calendar",
+  "/events",
   "/explore",
   "/settings",
   "/manifest.json",

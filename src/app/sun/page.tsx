@@ -36,13 +36,9 @@ const PHASE_COLOR: Record<SunPhase, [string, string]> = {
 };
 
 export default function SunPage() {
-  const { location, preferences, requestLocation, dayOffset, setDayOffset } = useApp();
+  const { location, preferences, dayOffset, setDayOffset } = useApp();
   const { use24h, useCardinal, nightMode } = preferences;
   const now = useNow();
-
-  useEffect(() => {
-    if (!location) requestLocation();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const isToday = dayOffset === 0;
   const displayDate = useMemo(() => {
